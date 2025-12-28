@@ -256,6 +256,9 @@
 				DEVELOPMENT_TEAM = 2F57G6N2JH;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "ApexLift uses the camera for AR form coaching to help you perfect your lifting technique";
+				INFOPLIST_KEY_NSMotionUsageDescription = "ApexLift uses motion data to analyze your body position during exercises";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -288,6 +291,9 @@
 				DEVELOPMENT_TEAM = 2F57G6N2JH;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "ApexLift uses the camera for AR form coaching to help you perfect your lifting technique";
+				INFOPLIST_KEY_NSMotionUsageDescription = "ApexLift uses motion data to analyze your body position during exercises";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

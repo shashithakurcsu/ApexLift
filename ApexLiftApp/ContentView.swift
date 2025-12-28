@@ -1,55 +1,42 @@
-//
-//  ContentView.swift
-//  ApexLiftApp
-//
-//  Created by Shashi Thakur on 12/25/25.
-//
-
 import SwiftUI
 import SwiftData
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    @State private var selectedTab = 0
+    @State private var hasSeededData = false
 
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
+        TabView(selection: $selectedTab) {
+            DashboardView()
+                .tabItem {
+                    Label("Dashboard", systemImage: "house.fill")
                 }
-                .onDelete(perform: deleteItems)
-            }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
-        } detail: {
-            Text("Select an item")
-        }
-    }
+                .tag(0)
 
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
+            TrainingView()
+                .tabItem {
+                    Label("Training", systemImage: "figure.strengthtraining.traditional")
+                }
+                .tag(1)
 
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
+            InsightsView()
+                .tabItem {
+                    Label("Insights", systemImage: "chart.line.uptrend.xyaxis")
+                }
+                .tag(2)
+        }
+        .tint(ApexTheme.electricAmber)
+        .preferredColorScheme(.dark)
+        .onAppear {
+            // Set global appearance
+            UITabBar.appearance().backgroundColor = UIColor(ApexTheme.darkGray)
+            UITabBar.appearance().unselectedItemTintColor = UIColor(ApexTheme.textSecondary)
+
+            // Seed database on first launch
+            if !hasSeededData {
+                DataSeeder.seedDatabase(modelContext: modelContext)
+                hasSeededData = true
             }
         }
     }
@@ -57,5 +44,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
+        .modelContainer(for: [Exercise.self, WorkoutSeries.self, WorkoutSession.self, SetLog.self])
 }
